@@ -55,11 +55,25 @@ function walk(dir) {
   })
 }
 
+const files = walk(CONTENT).map(file => ({
+  file, slug: relative(CONTENT, file).replace(/\.mdx?$/, '').replace(/\\/g, '/')
+}))
+const counts = new Map()
+for (const { slug } of files) counts.set(slug, (counts.get(slug) ?? 0) + 1)
+
+function observedVisitors(slug) {
+  if (counts.get(slug) !== 1) return null
+  const exact = visitorsByPath.get(`/${slug}`)
+  if (exact !== undefined) return exact
+  // A flat article root can represent /blog. Nested editorial drafts cannot.
+  if (slug.includes('/') || counts.has(`blog/${slug}`)) return null
+  return visitorsByPath.get(`/blog/${slug}`) ?? null
+}
+
 const rows = []
-for (const file of walk(CONTENT)) {
+for (const { file, slug } of files) {
   const body = readFileSync(file, 'utf8')
-  const slug = relative(CONTENT, file).replace(/\.mdx?$/, '').replace(/\\/g, '/')
-  const visitors = visitorsByPath.get(`/${slug}`) ?? visitorsByPath.get(`/blog/${slug.split('/').pop()}`) ?? null
+  const visitors = observedVisitors(slug)
   const payers = []
   for (const { program, rx } of aliasHits) {
     if (program.hasProgram && program.status === 'active' && !program.ourLink && rx.test(body)) payers.push(program)

@@ -82,7 +82,7 @@
       "monetizable": false,
       "feeModel": "100keep",
       "price": 0,
-      "deployScript": "node scripts/affiliate-audit.mjs",
+      "deployScript": "node scripts/affiliate-audit.mjs --content=\"${AFFILIATE_CONTENT_DIR:?Set AFFILIATE_CONTENT_DIR to the publication content directory}\"",
       "templates": ["audit-template"],
       "crossAgents": ["Hermes", "Codex"],
       "mcpTools": ["trinity/earn/audit"],
