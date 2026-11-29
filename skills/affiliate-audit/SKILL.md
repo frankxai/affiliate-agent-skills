@@ -1,29 +1,24 @@
 ---
 name: affiliate-audit
-description: Map which content mentions paying AI tools but lacks affiliate links, and which programs to join first. Use when monetizing AI-tool comparison content, choosing affiliate programs, or auditing a passive-income site's link coverage.
+description: Audit AI-tool mentions against the affiliate program catalog and traffic data. Use when qualifying partnership opportunities, reviewing comparison articles, or deciding whether an existing placement can carry a tracked link.
 ---
 
-# affiliate-audit
+# Affiliate audit
 
-Connect the affiliate catalog to a site's content and surface monetization gaps.
-
-## Run
+Run the read-only command against the Markdown or MDX directory of the owning publication. Add the optional traffic export when available.
 
 ```bash
-node scripts/affiliate-audit.mjs --content=<site>/content --traffic=<traffic.json> --write
+node scripts/affiliate-audit.mjs --content=../site/content --traffic=../private/traffic.json
 ```
 
-Reads `data/programs.json` + the content dir + optional traffic → ranks (1) programs to join first, (2) posts to add links to. Writes `AUDIT.md`.
+The traffic input has the shape `{"pages":[{"path":"/blog/example","visitors":0}]}`. Keep an observed zero. Omit the traffic argument when the count is unknown. Use the file's reporting period when describing totals. The output lists programs, covered posts, observed visitor counts and candidate placements. Use `--write` only when the generated audit belongs in the current checkout.
 
-## Strategy rules (apply when recommending or placing links)
+## Qualify each candidate
 
-1. **Frontier names rank, adjacents pay.** OpenAI/Anthropic/Google/Runway/Luma/Midjourney/Ideogram/FLUX have NO affiliate programs. Capture their traffic; monetize via the recurring payers the post recommends.
-2. **Higgsfield first** (you use it — authentic, up to 25% for 12 months, highest ticket), then the recurring spine: Systeme.io (60% lifetime) / CapCut (up to 35%) / ElevenLabs (22%/12mo). Always read current terms from `data/programs.json`, not from this line.
-3. **Recurring > one-time.** Passive income compounds on subscriptions, not flat bounties.
-4. **One disclosure per page.** FTC + trust. Use the catalog's `disclosure` string.
-5. **Never link a tool you can't vouch for**, and never let a link override the honest pick — say what's actually best, then point to the payer you'd actually buy.
-6. **Ignore dead-ends/closed** (`status` in catalog): frontier LLMs, Leonardo (closed Apr 2026), Notion (closed to new).
+1. Record the intended brand, page and acquisition channel. A missing catalog link is a lead to investigate. Reconcile private CRM, issuer email and the existing redirect registry before proposing an application.
+2. Read the vendor's current program page and applicable signed terms. Record source, verification date, eligibility, country, permitted channels and restrictions. Hold a tracked placement when the channel is prohibited, terms conflict or eligibility is unresolved. Use a direct official product URL for editorial context.
+3. Determine the editorial recommendation from the workload evidence. Keep measured results, vendor claims and editorial judgment distinct. A commission or popularity score can prioritize partnership work only.
+4. Route an unjoined eligible vendor through the existing affiliate-ops skill. For an approved placement verify the issuer-assigned destination and payout owner privately. Use the existing redirect service and a visible disclosure next to the recommendation.
+5. Return one row per proposed placement with page, vendor, evidence, observed traffic or unknown, relationship status, channel decision and next owner. Count outbound clicks, confirmed conversions and settled commissions separately.
 
-## The loop
-
-Audit → join top program → set `ourLink` in `data/programs.json` → add link + disclosure to the named posts → re-audit (gap clears).
+For example, an issuer approval combined with a restriction on organic search means a search-led comparison keeps a direct product link. A confirmed account with conflicting destinations goes to the private redirect owner before any existing route changes. Publish only public program metadata and examples with synthetic identifiers.
